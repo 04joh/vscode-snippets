@@ -436,11 +436,14 @@ lemma ${1:name} ${2:(x : ℝ)} : ${3:ziel} := by
   ${0:sorry}
 endsnippet
 
-snippet induction "Induktion" iA
+snippet `(?<![.\w'])induction` "Induktion" iA
 induction $1
-|
+| ${2:zero => sorry}
 endsnippet
 
+
+
+// Lokales AI Modell anwenden
 
 snippet claude "Lokales Ollama-Modell fragen (qwen2.5-coder:7b)" wA
 ``
@@ -476,51 +479,6 @@ try {
   rv = data.message.content.replace(/\x60{3}[a-z0-9]*\n?/gi, "").trim();
 } catch (e) {
   rv = "-- Fehler (läuft Ollama?): " + e.message;
-}
-``
-endsnippet
-
-snippet claudealt "Lokales Ollama-Modell fragen (qwen2.5-coder:7b)" wA
-``
-const fs = require("fs");
-const { fileURLToPath } = require("url");
-const { spawnSync } = require("child_process");
-
-const MODELL = "qwen2.5-coder:7b";
-
-try {
-  const dateipfad = path.startsWith("file://") ? fileURLToPath(path) : path;
-  const kontext = fs.readFileSync(dateipfad, "utf8");
-
-  const body = JSON.stringify({
-    model: MODELL,
-    stream: false,
-    messages: [
-      { role: "system", content: "Du hilfst bei Lean-4-Beweisen mit Mathlib. Antworte ausschließlich mit Lean-Code, ohne Erklärung und ohne Markdown. Vervollständige nur den fehlenden Code" },
-      { role: "user", content: "Hier ist die Datei:\n\n" + kontext + "\n\nErsetze das letzte claude durch einen vollständigen Beweis in Lean4. Gib nur den einzusetzenden gültigen fertigen Beweis zurück, der dort anstelle von 'claude' stehen sollte." }
-    ]
-  });
-
-  const res = spawnSync("/usr/bin/curl", [
-    "-sS", "--max-time", "300",
-    "http://localhost:11434/api/chat",
-    "-d", "@-"
-  ], { input: body, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
-
-  if (res.error) {
-    rv = "-- Fehler: " + res.error.message;
-  } else if (res.status !== 0) {
-    rv = "-- Fehler (läuft Ollama?): " + res.stderr;
-  } else {
-    const data = JSON.parse(res.stdout);
-    if (data.error) {
-      rv = "-- Fehler: " + data.error;
-    } else {
-      rv = data.message.content.replace(/\x60{3}[a-z0-9]*\n?/gi, "").trim();
-    }
-  }
-} catch (e) {
-  rv = "-- Fehler: " + e.message;
 }
 ``
 endsnippet
