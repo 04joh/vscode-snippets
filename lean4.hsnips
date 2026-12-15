@@ -100,9 +100,10 @@ snippet `~=|equiv|simeq` "Äquivalenz" iA
 ≃
 endsnippet
 
+// Auflistungspunkte siehe itm
 snippet `\b(?:dot|ii)` "Auflistungspunkt" iA
 ·
-endsnippet // Auflistungspunkte siehe itm
+endsnippet 
 
 snippet circ "Verknüpfung Kreis" iA
 ∘
@@ -437,6 +438,11 @@ endsnippet
 
 snippet lemma "Lemma" wA
 lemma ${1:name} ${2:(x : ℝ)} : ${3:ziel} := by
+  ${0:sorry}
+endsnippet
+
+snippet theorem "Theorem" wA
+theorem ${1:name} ${2:(x : ℝ)} : ${3:ziel} := by
   ${0:sorry}
 endsnippet
 
