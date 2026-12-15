@@ -88,11 +88,11 @@ snippet >= "Größer gleich" iA
 ≥
 endsnippet
 
-snippet `\b(?:!=|¬=)` "Ungleich" iA
+snippet `(?:!=|¬=)` "Ungleich" iA
 ≠
 endsnippet
 
-snippet `\b(?:3=|==|§=)` "Kongruenz" iA
+snippet `(?:3=|==|§=)` "Kongruenz" iA
 ≡
 endsnippet
 
@@ -210,6 +210,10 @@ endsnippet
 
 snippet invs "Inverses" iA
 ⁻¹
+endsnippet
+
+snippet `\^T|trans` "Transponiert" iA
+ᵀ
 endsnippet
 
 
@@ -439,6 +443,16 @@ endsnippet
 snippet `(?<![.\w'])induction` "Induktion" iA
 induction $1
 | ${2:zero => sorry}
+endsnippet
+
+snippet to_l "Lineare Abbildung" iA
+→ₗ
+endsnippet
+
+snippet `(≃|f)l|(≃|f)_l` "Lineare Abbildung" iA
+``
+rv = m[0] + "ₗ"
+``
 endsnippet
 
 
