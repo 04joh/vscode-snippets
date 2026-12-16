@@ -1,4 +1,15 @@
 
+// Erklärungen für JavaScript Trigger `...`
+
+// \b
+// Der Trigger wird nur ausgelöst nach Leerzeichen, Zeilenumbruch, Sonderzeichen, Punkt.
+// Der Trigger wird nicht ausgelöst nach Buchstaben, Zahlen, Unterstrich.
+// 
+// (?<![\w.])
+// Der Trigger wird nicht ausgelöst, wenn davor [a-zA-Z0-9_] (Buchstaben, Zahlen, Unterstrich) oder ein Punkt steht.
+
+
+
 // JavaScript Variablen, die in jedem JavaScript-Snippet-Block verfügbar sind
 
 global
@@ -173,7 +184,7 @@ snippet `\b(?:prod|∏ukt)` "Produktzeichen, nicht Pi!" iA
 ∏
 endsnippet
 
-snippet dint "Integral" iA
+snippet `(?<![\w.])(?:dint|integral)` "Integral" iA
 ∫
 endsnippet
 
@@ -473,32 +484,32 @@ const { execFileSync } = require("child_process");
 const MODELL = "qwen2.5-coder:7b";
 
 try {
-  const kontext = fs.readFileSync(path.startsWith("file://") ? new URL(path) : path, "utf8");
+    const kontext = fs.readFileSync(path.startsWith("file://") ? new URL(path) : path, "utf8");
 
-  const out = execFileSync("/usr/bin/curl", [
-    "-sS", "--max-time", "300",
-    "http://localhost:11434/api/chat",
-    "-d", "@-"
-  ], {
-    input: JSON.stringify({
-      model: MODELL,
-      stream: false,
-      options: { temperature: 0 },
-      messages: [
-        { role: "system", content: "Du hilfst bei Lean-4-Beweisen mit Mathlib. Antworte ausschließlich mit Lean-Code, ohne Erklärung und ohne Markdown. Vervollständige nur den fehlenden Code." },
-        { role: "user", content: "Hier ist die Datei:\n\n" + kontext + "\n\nErsetze das letzte claude durch einen vollständigen Beweis in Lean4. Gib nur den einzusetzenden, gültigen, fertigen Beweis zurück, der dort anstelle von 'claude' stehen sollte." }
-      ]
-    }),
-    encoding: "utf8",
-    maxBuffer: 10 * 1024 * 1024
-  });
+    const out = execFileSync("/usr/bin/curl", [
+        "-sS", "--max-time", "300",
+        "http://localhost:11434/api/chat",
+        "-d", "@-"
+    ], {
+        input: JSON.stringify({
+            model: MODELL,
+            stream: false,
+            options: { temperature: 0 },
+            messages: [
+                { role: "system", content: "Du hilfst bei Lean-4-Beweisen mit Mathlib. Antworte ausschließlich mit Lean-Code, ohne Erklärung und ohne Markdown. Vervollständige nur den fehlenden Code." },
+                { role: "user", content: "Hier ist die Datei:\n\n" + kontext + "\n\nErsetze das letzte claude durch einen vollständigen Beweis in Lean4. Gib nur den einzusetzenden, gültigen, fertigen Beweis zurück, der dort anstelle von 'claude' stehen sollte." }
+            ]
+        }),
+        encoding: "utf8",
+        maxBuffer: 10 * 1024 * 1024
+    });
 
-  const data = JSON.parse(out);
-  if (data.error) throw new Error(data.error);
+    const data = JSON.parse(out);
+    if (data.error) throw new Error(data.error);
 
-  rv = data.message.content.replace(/\x60{3}[a-z0-9]*\n?/gi, "").trim();
+    rv = data.message.content.replace(/\x60{3}[a-z0-9]*\n?/gi, "").trim();
 } catch (e) {
-  rv = "-- Fehler (läuft Ollama?): " + e.message;
+    rv = "-- Fehler (läuft Ollama?): " + e.message;
 }
 ``
 endsnippet
