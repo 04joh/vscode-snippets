@@ -200,6 +200,10 @@ snippet `\b(?:quot|bigsolidus)` "Quotient, nicht /, sondern ⧸" iA
 ⧸
 endsnippet
 
+snippet `\b(?:partial|pd)` "Partielle Integration" iA
+∂
+endsnippet
+
 
 
 // Indizes und Exponenten
